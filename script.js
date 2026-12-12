@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = window.location.origin;
 
 // Matches classes_ order in your RandomForestClassifier pipeline
 const CLASS_LABELS = ["Entire home/apt", "Private room", "Shared room"];
@@ -58,7 +58,7 @@ const apiStatusText = document.getElementById("apiStatusText");
 // Check FastAPI health on load
 async function checkApiHealth() {
   try {
-    const res = await fetch(`${API_BASE_URL}/`, { method: "GET" });
+    const res = await fetch(`${API_BASE_URL}/health`, { method: "GET" });
     if (res.ok) {
       apiStatusPill.classList.remove("offline");
       apiStatusPill.classList.add("online");
