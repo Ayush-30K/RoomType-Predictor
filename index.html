@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomType AI — Listing Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <span class="pulse-dot"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>RoomType <span class="accent">Predictor</span></h1>
+          <p class="subtitle">FastAPI + Scikit-Learn Pipeline Inference</p>
+        </div>
+      </div>
+
+      <div class="api-status-pill" id="apiStatus">
+        <span class="status-led"></span>
+        <span id="apiStatusText">Checking API...</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left Column: Input Form -->
+      <section class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2>Listing Features</h2>
+            <p>Tune coordinates, pricing, reviews &amp; location</p>
+          </div>
+          <div class="preset-bar">
+            <button type="button" class="chip-btn" data-preset="manhattan">Manhattan Apt</button>
+            <button type="button" class="chip-btn" data-preset="brooklyn">Brooklyn Room</button>
+            <button type="button" class="chip-btn" data-preset="shared">Shared Stay</button>
+          </div>
+        </div>
+
+        <form id="predictForm" novalidate>
+          <div class="section-label">Location &amp; Area</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="neighbourhood_group">Neighbourhood Group</label>
+              <select id="neighbourhood_group" name="neighbourhood_group" required>
+                <option value="Manhattan">Manhattan</option>
+                <option value="Brooklyn">Brooklyn</option>
+                <option value="Queens">Queens</option>
+                <option value="Bronx">Bronx</option>
+                <option value="Staten Island">Staten Island</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="neighbourhood">Neighbourhood</label>
+              <input
+                type="text"
+                id="neighbourhood"
+                name="neighbourhood"
+                list="neighbourhoodList"
+                placeholder="e.g. Williamsburg, Harlem"
+                required
+              />
+              <datalist id="neighbourhoodList">
+                <option value="Allerton"><option value="Arden Heights"><option value="Arrochar"><option value="Arverne">
+                <option value="Astoria"><option value="Bath Beach"><option value="Battery Park City"><option value="Bay Ridge">
+                <option value="Bay Terrace"><option value="Bay Terrace, Staten Island"><option value="Baychester"><option value="Bayside">
+                <option value="Bayswater"><option value="Bedford-Stuyvesant"><option value="Belle Harbor"><option value="Bellerose">
+                <option value="Belmont"><option value="Bensonhurst"><option value="Bergen Beach"><option value="Boerum Hill">
+                <option value="Borough Park"><option value="Breezy Point"><option value="Briarwood"><option value="Brighton Beach">
+                <option value="Bronxdale"><option value="Brooklyn Heights"><option value="Brownsville"><option value="Bull's Head">
+                <option value="Bushwick"><option value="Cambria Heights"><option value="Canarsie"><option value="Carroll Gardens">
+                <option value="Castle Hill"><option value="Castleton Corners"><option value="Chelsea"><option value="Chinatown">
+                <option value="City Island"><option value="Civic Center"><option value="Claremont Village"><option value="Clason Point">
+                <option value="Clifton"><option value="Clinton Hill"><option value="Co-op City"><option value="Cobble Hill">
+                <option value="College Point"><option value="Columbia St"><option value="Concord"><option value="Concourse">
+                <option value="Concourse Village"><option value="Coney Island"><option value="Corona"><option value="Crown Heights">
+                <option value="Cypress Hills"><option value="DUMBO"><option value="Ditmars Steinway"><option value="Dongan Hills">
+                <option value="Douglaston"><option value="Downtown Brooklyn"><option value="Dyker Heights"><option value="East Elmhurst">
+                <option value="East Flatbush"><option value="East Harlem"><option value="East Morrisania"><option value="East New York">
+                <option value="East Village"><option value="Eastchester"><option value="Edenwald"><option value="Edgemere">
+                <option value="Elmhurst"><option value="Eltingville"><option value="Emerson Hill"><option value="Far Rockaway">
+                <option value="Fieldston"><option value="Financial District"><option value="Flatbush"><option value="Flatiron District">
+                <option value="Flatlands"><option value="Flushing"><option value="Fordham"><option value="Forest Hills">
+                <option value="Fort Greene"><option value="Fort Hamilton"><option value="Fresh Meadows"><option value="Glendale">
+                <option value="Gowanus"><option value="Gramercy"><option value="Graniteville"><option value="Grant City">
+                <option value="Gravesend"><option value="Great Kills"><option value="Greenpoint"><option value="Greenwich Village">
+                <option value="Grymes Hill"><option value="Harlem"><option value="Hell's Kitchen"><option value="Highbridge">
+                <option value="Hollis"><option value="Holliswood"><option value="Howard Beach"><option value="Howland Hook">
+                <option value="Huguenot"><option value="Hunts Point"><option value="Inwood"><option value="Jackson Heights">
+                <option value="Jamaica"><option value="Jamaica Estates"><option value="Jamaica Hills"><option value="Kensington">
+                <option value="Kew Gardens"><option value="Kew Gardens Hills"><option value="Kingsbridge"><option value="Kips Bay">
+                <option value="Laurelton"><option value="Little Italy"><option value="Little Neck"><option value="Long Island City">
+                <option value="Longwood"><option value="Lower East Side"><option value="Manhattan Beach"><option value="Marble Hill">
+                <option value="Mariners Harbor"><option value="Maspeth"><option value="Melrose"><option value="Middle Village">
+                <option value="Midland Beach"><option value="Midtown"><option value="Midwood"><option value="Mill Basin">
+                <option value="Morningside Heights"><option value="Morris Heights"><option value="Morris Park"><option value="Morrisania">
+                <option value="Mott Haven"><option value="Mount Eden"><option value="Mount Hope"><option value="Murray Hill">
+                <option value="Navy Yard"><option value="Neponsit"><option value="New Brighton"><option value="New Dorp">
+                <option value="New Dorp Beach"><option value="New Springville"><option value="NoHo"><option value="Nolita">
+                <option value="North Riverdale"><option value="Norwood"><option value="Oakwood"><option value="Olinville">
+                <option value="Ozone Park"><option value="Park Slope"><option value="Parkchester"><option value="Pelham Bay">
+                <option value="Pelham Gardens"><option value="Port Morris"><option value="Port Richmond"><option value="Prince's Bay">
+                <option value="Prospect Heights"><option value="Prospect-Lefferts Gardens"><option value="Queens Village"><option value="Randall Manor">
+                <option value="Red Hook"><option value="Rego Park"><option value="Richmond Hill"><option value="Ridgewood">
+                <option value="Riverdale"><option value="Rockaway Beach"><option value="Roosevelt Island"><option value="Rosebank">
+                <option value="Rosedale"><option value="Rossville"><option value="Schuylerville"><option value="Sea Gate">
+                <option value="Sheepshead Bay"><option value="Shore Acres"><option value="Silver Lake"><option value="SoHo">
+                <option value="Soundview"><option value="South Beach"><option value="South Ozone Park"><option value="South Slope">
+                <option value="Springfield Gardens"><option value="Spuyten Duyvil"><option value="St. Albans"><option value="St. George">
+                <option value="Stapleton"><option value="Stuyvesant Town"><option value="Sunnyside"><option value="Sunset Park">
+                <option value="Theater District"><option value="Throgs Neck"><option value="Todt Hill"><option value="Tompkinsville">
+                <option value="Tottenville"><option value="Tremont"><option value="Tribeca"><option value="Two Bridges">
+                <option value="Unionport"><option value="University Heights"><option value="Upper East Side"><option value="Upper West Side">
+                <option value="Van Nest"><option value="Vinegar Hill"><option value="Wakefield"><option value="Washington Heights">
+                <option value="West Brighton"><option value="West Farms"><option value="West Village"><option value="Westchester Square">
+                <option value="Westerleigh"><option value="Whitestone"><option value="Williamsbridge"><option value="Williamsburg">
+                <option value="Willowbrook"><option value="Windsor Terrace"><option value="Woodhaven"><option value="Woodlawn">
+                <option value="Woodside">
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="latitude">Latitude <span class="hint">(-90 to 90)</span></label>
+              <input type="number" step="any" id="latitude" name="latitude" value="40.7128" min="-90" max="90" required />
+            </div>
+            <div class="field">
+              <label for="longitude">Longitude <span class="hint">(-180 to 180)</span></label>
+              <input type="number" step="any" id="longitude" name="longitude" value="-74.0060" min="-180" max="180" required />
+            </div>
+          </div>
+
+          <div class="section-label">Pricing &amp; Stay Rules</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="price">Price / Night <span class="hint">(&gt; 0)</span></label>
+              <input type="number" step="any" id="price" name="price" value="150" min="0.01" required />
+            </div>
+            <div class="field">
+              <label for="minimum_nights">Min Nights <span class="hint">(1–365)</span></label>
+              <input type="number" id="minimum_nights" name="minimum_nights" value="3" min="1" max="365" required />
+            </div>
+            <div class="field">
+              <label for="availability_365">Availability <span class="hint">(0–365)</span></label>
+              <input type="number" id="availability_365" name="availability_365" value="180" min="0" max="365" required />
+            </div>
+          </div>
+
+          <div class="section-label">Reviews &amp; Host Activity</div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="number_of_reviews">Total Reviews <span class="hint">(&ge; 0)</span></label>
+              <input type="number" id="number_of_reviews" name="number_of_reviews" value="24" min="0" required />
+            </div>
+            <div class="field">
+              <label for="reviews_per_month">Reviews / Month <span class="hint">(&ge; 0)</span></label>
+              <input type="number" step="any" id="reviews_per_month" name="reviews_per_month" value="1.45" min="0" required />
+            </div>
+            <div class="field">
+              <label for="calculated_host_listings_count">Host Listings <span class="hint">(&ge; 0)</span></label>
+              <input type="number" id="calculated_host_listings_count" name="calculated_host_listings_count" value="2" min="0" required />
+            </div>
+          </div>
+
+          <div class="error-banner" id="errorBanner" role="alert"></div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-text">Predict Room Type</span>
+              <span class="btn-loader" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn-ghost" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Prediction Output -->
+      <section class="card result-card" id="resultCard">
+        <div class="card-header">
+          <div>
+            <h2>Prediction Output</h2>
+            <p>Model class probabilities &amp; confidence</p>
+          </div>
+          <span class="endpoint-tag">POST /predict</span>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="radar-ring"></div>
+          <p>Submit listing parameters to run inference on <code>Model_Pipeline.pkl</code>.</p>
+        </div>
+
+        <div class="result-content hidden" id="resultContent">
+          <div class="hero-prediction" id="heroPrediction">
+            <span class="badge-label">Predicted Room Type</span>
+            <div class="predicted-value" id="predictedRoomType">—</div>
+            <div class="confidence-pill" id="confidenceBadge">Confidence: —%</div>
+          </div>
+
+          <div class="prob-list" id="probList"></div>
+
+          <details class="json-drawer">
+            <summary>Raw API Payload &amp; Response</summary>
+            <pre id="rawJsonOutput"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
