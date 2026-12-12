@@ -1,4 +1,4 @@
-const API_BASE_URL = window.location.origin;
+const API_BASE_URL = "https://roomtype-predictor-1-j8cp.onrender.com";
 
 // Matches classes_ order in your RandomForestClassifier pipeline
 const CLASS_LABELS = ["Entire home/apt", "Private room", "Shared room"];
